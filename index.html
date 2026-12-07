@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="sepia">
+<html lang="sa" data-theme="sepia" data-lang="sa">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>अद्वैतग्रन्थाः — Advaita GranthaaH | Offline Sanskrit Advaita Vedanta Reader</title>
   <meta name="description" content="100% offline Sanskrit Advaita Vedanta study and reading app for macOS, Windows, and Android — 39 classical texts and commentaries." />
   <link rel="canonical" href="https://advaita-granthaah.github.io/" />
-  <link rel="icon" type="image/png" href="https://advaita-granthaah.github.io/app-icon.png" />
-  <link rel="apple-touch-icon" href="https://advaita-granthaah.github.io/app-icon.png" />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="अद्वैतग्रन्थाः — Advaita GranthaaH" />
   <meta property="og:url" content="https://advaita-granthaah.github.io/" />
@@ -26,6 +26,10 @@
         ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'sepia')
         : pref;
       document.documentElement.setAttribute('data-theme', effective);
+
+      var lang = localStorage.getItem('ag-site-lang') || 'sa';
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -92,11 +96,15 @@
     }
 
     body {
-      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    html[data-lang="en"] body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     }
 
     .devanagari-serif {
@@ -155,7 +163,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
@@ -171,7 +179,15 @@
       color: var(--accent);
     }
 
-    .theme-switcher {
+    .switcher-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-switcher,
+    .lang-switcher {
       display: inline-flex;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -180,7 +196,8 @@
       gap: 2px;
     }
 
-    .theme-btn {
+    .theme-btn,
+    .lang-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -193,7 +210,8 @@
       transition: all 0.15s ease;
     }
 
-    .theme-btn.active {
+    .theme-btn.active,
+    .lang-btn.active {
       background: var(--accent);
       color: var(--accent-text);
     }
@@ -229,7 +247,7 @@
       margin-bottom: 8px;
     }
 
-    .hero-subtitle-en {
+    .hero-subtitle {
       font-size: 1.15rem;
       font-weight: 600;
       color: var(--accent);
@@ -310,10 +328,14 @@
       box-shadow: var(--shadow);
     }
 
-    .hero-preview img {
+    .hero-preview img,
+    .hero-preview video {
       width: 100%;
       display: block;
       border-radius: 10px;
+    }
+
+    .hero-preview img {
       cursor: zoom-in;
     }
 
@@ -404,6 +426,21 @@
     .card .btn {
       width: 100%;
       margin-bottom: 14px;
+    }
+
+    .brew-box {
+      margin-bottom: 14px;
+    }
+
+    .brew-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .brew-box .cmd-box {
+      margin-top: 0;
     }
 
     details.install-note {
@@ -655,16 +692,22 @@
         <span class="brand-en">Advaita GranthaaH</span>
       </a>
       <nav class="nav-links">
-        <a href="#downloads">Downloads</a>
-        <a href="#screenshots">Screenshots</a>
-        <a href="#texts">39 Texts</a>
-        <a href="#features">Features</a>
+        <a href="#downloads" data-i18n="navDownloads">अवतरणम्</a>
+        <a href="#screenshots" data-i18n="navScreenshots">चित्रदर्पणम्</a>
+        <a href="#texts" data-i18n="navTexts">३९ ग्रन्थाः</a>
+        <a href="#features" data-i18n="navFeatures">वैशिष्ट्यानि</a>
         <a href="https://github.com/GranthaSangraha/Advaita-GranthaaH" target="_blank" rel="noopener">GitHub</a>
-        <div class="theme-switcher" role="group" aria-label="Theme">
-          <button class="theme-btn active" data-set-theme="system" title="Match system theme">स्वतः</button>
-          <button class="theme-btn" data-set-theme="sepia">पत्रम्</button>
-          <button class="theme-btn" data-set-theme="light">शुक्लम्</button>
-          <button class="theme-btn" data-set-theme="dark">रात्रिः</button>
+        <div class="switcher-group">
+          <div class="lang-switcher" role="group" aria-label="Language">
+            <button class="lang-btn active" data-set-lang="sa">संस्कृतम्</button>
+            <button class="lang-btn" data-set-lang="en">English</button>
+          </div>
+          <div class="theme-switcher" role="group" aria-label="Theme">
+            <button class="theme-btn active" data-set-theme="system" title="Match system theme">स्वतः</button>
+            <button class="theme-btn" data-set-theme="sepia">पत्रम्</button>
+            <button class="theme-btn" data-set-theme="light">शुक्लम्</button>
+            <button class="theme-btn" data-set-theme="dark">रात्रिः</button>
+          </div>
         </div>
       </nav>
     </div>
@@ -674,42 +717,50 @@
     <section class="hero" style="border-top: none;">
       <div>
         <div class="hero-eyebrow">
-          <span id="version-badge">Release v1.0.35</span>
+          <span id="version-badge">संस्करणम् v1.0.35</span>
           <span>•</span>
-          <span>100% Offline</span>
+          <span data-i18n="heroOffline">१००% अन्तर्जालरहितम् (Offline)</span>
         </div>
         <h1>अद्वैतग्रन्थाः</h1>
-        <div class="hero-subtitle-en">Advaita GranthaaH — Native Sanskrit Study Reader</div>
-        <p>
-          Read and search 39 classical Advaita Vedanta texts and commentaries
-          (<code>प्रस्थानत्रयी</code>, <code>प्रकरणग्रन्थाः</code>, <code>स्तोत्राणि</code>, and <code>शिष्यग्रन्थाः</code>)
-          completely offline on <strong>macOS</strong>, <strong>Windows</strong>, and <strong>Android</strong>.
+        <div class="hero-subtitle" data-i18n="heroSubtitle">Advaita GranthaaH — संस्कृत-अद्वैतवेदान्त-स्वाध्याय-साधनम्</div>
+        <p data-i18n="heroDesc" data-i18n-html="true">
+          ३९ प्रामाणिक-अद्वैतवेदान्त-ग्रन्थान् (<code>प्रस्थानत्रयी</code>, <code>प्रकरणग्रन्थाः</code>, <code>स्तोत्राणि</code>, <code>शिष्यग्रन्थाः</code> च) सटीकभाष्यान् <strong>macOS</strong>, <strong>Windows</strong>, तथा <strong>Android</strong> यन्त्रेषु सम्पूर्णतया अन्तर्जालं विना पठन्तु अन्विषन्तु च।
         </p>
         <div class="hero-actions">
-          <a id="primary-download-btn" href="#downloads" class="btn btn-primary">Download Now</a>
-          <a href="https://github.com/GranthaSangraha/Advaita-GranthaaH" target="_blank" rel="noopener" class="btn btn-secondary">View Source on GitHub</a>
+          <a id="primary-download-btn" href="#downloads" class="btn btn-primary">अवतरणम्</a>
+          <a href="https://github.com/GranthaSangraha/Advaita-GranthaaH" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="heroGithubBtn">GitHub मध्ये मूलसङ्केतः</a>
         </div>
         <div class="hero-badges">
-          <span class="badge">39 Granthas + Teekas</span>
-          <span class="badge">Pure Sanskrit UI</span>
-          <span class="badge">Zero Telemetry</span>
-          <span class="badge">MIT License</span>
+          <span class="badge" data-i18n="badgeGranthas">३९ ग्रन्थाः + टीकाः</span>
+          <span class="badge" data-i18n="badgeUi">शुद्धसंस्कृत-पटलम्</span>
+          <span class="badge" data-i18n="badgeTelemetry">दत्तांशसङ्ग्रहशून्यम्</span>
+          <span class="badge" data-i18n="badgeLicense">MIT अनुज्ञापत्रम्</span>
         </div>
       </div>
 
       <div class="hero-preview">
-        <img src="screenshots/macos-reader-sepia.png" alt="Advaita GranthaaH macOS Sepia Side-by-Side Reader" data-lightbox />
+        <video
+          src="media/advaita-granthaah-ui-demo.mp4"
+          poster="screenshots/macos-reader-sepia.png"
+          controls
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Advaita GranthaaH UI Demo Video"
+        ></video>
       </div>
     </section>
 
     <section id="downloads">
       <div class="section-header">
-        <div class="section-kicker">Downloads</div>
-        <h2>Native Apps for macOS, Windows &amp; Android</h2>
-        <p>
-          All builds bundle the complete 39-text corpus offline. Latest release:
+        <div class="section-kicker" data-i18n="dlKicker">अवतरणम्</div>
+        <h2 data-i18n="dlHeading">macOS, Windows, Android इत्येतेभ्यः यन्त्रानुगुणाः अनुप्रयोगाः</h2>
+        <p data-i18n="dlSubhead" data-i18n-html="true">
+          सर्वेषु संस्करणेषु ३९ ग्रन्थानां सम्पूर्णसङ्ग्रहः अन्तर्निहितः अस्ति। नवीनतमं संस्करणम्:
           <strong id="release-version-label">v1.0.35</strong>
-          (<a id="release-notes-link" href="https://github.com/GranthaSangraha/Advaita-GranthaaH/releases/latest" target="_blank" rel="noopener">Release notes</a>).
+          (<a id="release-notes-link" href="https://github.com/GranthaSangraha/Advaita-GranthaaH/releases/latest" target="_blank" rel="noopener">संस्करण-विवरणम्</a>).
         </p>
       </div>
 
@@ -719,16 +770,23 @@
             <span class="platform-name">macOS</span>
             <span class="platform-tag">Universal .dmg</span>
           </div>
-          <p class="platform-meta">SwiftUI + CoreText (Kohinoor Devanagari) · Apple Silicon &amp; Intel</p>
-          <a id="dl-macos" href="https://github.com/GranthaSangraha/Advaita-GranthaaH/releases/download/v1.0.35/Advaita.GranthaaH_1.0.35_universal.dmg" class="btn btn-primary">
-            Download .dmg
+          <p class="platform-meta" data-i18n="macMeta">SwiftUI + CoreText (Kohinoor Devanagari) · Apple Silicon तथा Intel</p>
+          <a id="dl-macos" href="https://github.com/GranthaSangraha/Advaita-GranthaaH/releases/download/v1.0.35/Advaita.GranthaaH_1.0.35_universal.dmg" class="btn btn-primary" data-i18n="macBtn">
+            .dmg अवतरणम्
           </a>
+          <div class="brew-box">
+            <div class="brew-label" data-i18n="macBrewLabel">अथवा Homebrew द्वारा संस्थापयन्तु:</div>
+            <div class="cmd-box">
+              <code>brew install --cask GranthaSangraha/tap/advaita-granthaah</code>
+              <button class="copy-btn" type="button" data-copy="brew install --cask GranthaSangraha/tap/advaita-granthaah" data-i18n="copyBtn">प्रतिलिपिः</button>
+            </div>
+          </div>
           <details class="install-note">
-            <summary>Gatekeeper install note</summary>
-            <p>Not Apple-notarized. After dragging <code>Advaita GranthaaH.app</code> to <strong>Applications</strong>, run once in Terminal:</p>
+            <summary data-i18n="macNoteSummary">Gatekeeper संस्थापन-सूचना</summary>
+            <p data-i18n="macNoteBody" data-i18n-html="true">Apple-द्वारा प्रमाणितं नास्ति। <code>Advaita GranthaaH.app</code> इत्येतत् <strong>Applications</strong> मध्ये स्थापयित्वा Terminal मध्ये एकवारं चालयन्तु:</p>
             <div class="cmd-box">
               <code>xattr -cr "/Applications/Advaita GranthaaH.app"</code>
-              <button class="copy-btn" type="button" data-copy='xattr -cr "/Applications/Advaita GranthaaH.app"'>Copy</button>
+              <button class="copy-btn" type="button" data-copy='xattr -cr "/Applications/Advaita GranthaaH.app"' data-i18n="copyBtn">प्रतिलिपिः</button>
             </div>
           </details>
         </div>
@@ -738,13 +796,13 @@
             <span class="platform-name">Windows</span>
             <span class="platform-tag">x64 Setup .exe</span>
           </div>
-          <p class="platform-meta">Native WPF (.NET 8) · Standard &amp; Portable modes included</p>
-          <a id="dl-windows" href="https://github.com/GranthaSangraha/Advaita-GranthaaH/releases/download/v1.0.35/Advaita.GranthaaH_1.0.35_win-x64-setup.exe" class="btn btn-primary">
-            Download setup.exe
+          <p class="platform-meta" data-i18n="winMeta">Native WPF (.NET 8) · मानक-स्थापनम् तथा वहनीय-संस्करणम् (Portable)</p>
+          <a id="dl-windows" href="https://github.com/GranthaSangraha/Advaita-GranthaaH/releases/download/v1.0.35/Advaita.GranthaaH_1.0.35_win-x64-setup.exe" class="btn btn-primary" data-i18n="winBtn">
+            setup.exe अवतरणम्
           </a>
           <details class="install-note">
-            <summary>SmartScreen install note</summary>
-            <p>Not Authenticode-signed. If Windows Defender SmartScreen shows <em>"Windows protected your PC"</em>, click <strong>More info → Run anyway</strong>.</p>
+            <summary data-i18n="winNoteSummary">SmartScreen संस्थापन-सूचना</summary>
+            <p data-i18n="winNoteBody" data-i18n-html="true">Authenticode-द्वारा हस्ताक्षरितं नास्ति। यदि Windows Defender SmartScreen <em>"Windows protected your PC"</em> दर्शयति, तर्हि <strong>More info → Run anyway</strong> नुदन्तु।</p>
           </details>
         </div>
 
@@ -753,13 +811,13 @@
             <span class="platform-name">Android</span>
             <span class="platform-tag">Offline .apk</span>
           </div>
-          <p class="platform-meta">Kotlin + Jetpack Compose · Zero Android permissions · Phone &amp; Tablet</p>
-          <a id="dl-android" href="https://github.com/GranthaSangraha/Advaita-GranthaaH/releases/download/v1.0.35/AdvaitaGranthaaH-Offline-v1.0.35.apk" class="btn btn-primary">
-            Download .apk
+          <p class="platform-meta" data-i18n="andMeta">Kotlin + Jetpack Compose · अनुज्ञा-शून्यम् · दूरवाणी तथा फलकम्</p>
+          <a id="dl-android" href="https://github.com/GranthaSangraha/Advaita-GranthaaH/releases/download/v1.0.35/AdvaitaGranthaaH-Offline-v1.0.35.apk" class="btn btn-primary" data-i18n="andBtn">
+            .apk अवतरणम्
           </a>
           <details class="install-note">
-            <summary>Sideloading &amp; Play Protect note</summary>
-            <p>Allow <strong>Install unknown apps</strong> when prompted. If Play Protect prompts, tap <strong>More details → Install anyway</strong>.</p>
+            <summary data-i18n="andNoteSummary">Sideloading तथा Play Protect सूचना</summary>
+            <p data-i18n="andNoteBody" data-i18n-html="true">पृष्टे सति <strong>Install unknown apps</strong> अनुमन्यन्ताम्। यदि Play Protect पृच्छति, तर्हि <strong>More details → Install anyway</strong> नुदन्तु।</p>
           </details>
         </div>
       </div>
@@ -767,44 +825,44 @@
 
     <section id="screenshots">
       <div class="section-header">
-        <div class="section-kicker">Screenshots</div>
-        <h2>Designed for Focused Sanskrit Study</h2>
-        <p>Click any screenshot to inspect full-size. All three platforms share a unified Sanskrit interface and theme system.</p>
+        <div class="section-kicker" data-i18n="shotKicker">चित्रदर्पणम्</div>
+        <h2 data-i18n="shotHeading">एकाग्र-संस्कृताध्ययनाय निर्मितम्</h2>
+        <p data-i18n="shotSubhead">पूर्णप्रमाणेन द्रष्टुं किमपि चित्रं नुदन्तु। त्रिष्वपि यन्त्रेषु एकरूपं संस्कृत-पटलं वर्णपद्धतिश्च वर्तते।</p>
       </div>
 
       <div class="screenshots-grid">
         <figure class="shot-card">
           <img src="screenshots/macos-reader-sepia.png" alt="macOS Side-by-Side Reader in Sepia" data-lightbox />
-          <figcaption class="shot-caption">macOS — Side-by-Side (पार्श्वे) Reader <span>Sepia (पत्रम्)</span></figcaption>
+          <figcaption class="shot-caption" data-i18n="shot1" data-i18n-html="true">macOS — पार्श्वे पठनपटलम् <span>पत्रम् (Sepia)</span></figcaption>
         </figure>
         <figure class="shot-card">
           <img src="screenshots/macos-library-light.png" alt="macOS Library Index in Light" data-lightbox />
-          <figcaption class="shot-caption">macOS — Library Index <span>Light (शुक्लम्)</span></figcaption>
+          <figcaption class="shot-caption" data-i18n="shot2" data-i18n-html="true">macOS — ग्रन्थसूची <span>शुक्लम् (Light)</span></figcaption>
         </figure>
         <figure class="shot-card">
           <img src="screenshots/windows-reader-dark.png" alt="Windows Native WPF Reader in Dark" data-lightbox />
-          <figcaption class="shot-caption">Windows — Native WPF Reader <span>Dark (रात्रिः)</span></figcaption>
+          <figcaption class="shot-caption" data-i18n="shot3" data-i18n-html="true">Windows — WPF पठनपटलम् <span>रात्रिः (Dark)</span></figcaption>
         </figure>
         <figure class="shot-card">
           <img src="screenshots/android-phone-tablet.png" alt="Android Phone and Tablet Two-Pane" data-lightbox />
-          <figcaption class="shot-caption">Android — Phone &amp; Tablet Two-Pane <span>पार्श्वे</span></figcaption>
+          <figcaption class="shot-caption" data-i18n="shot4" data-i18n-html="true">Android — दूरवाणी तथा फलकम् <span>पार्श्वे</span></figcaption>
         </figure>
       </div>
     </section>
 
     <section id="texts">
       <div class="section-header">
-        <div class="section-kicker">Corpus (39 Texts)</div>
-        <h2>Complete Offline Library (<span class="devanagari-serif">ग्रन्थसूची</span>)</h2>
-        <p>Includes Moola, Shankara Bhashya, and selectable classical Teekas such as रत्नप्रभा, न्यायनिर्णयः, भामतीव्याख्या, पञ्चपादिका, आनन्दगिरिटीका, and वार्तिकम्.</p>
+        <div class="section-kicker" data-i18n="textsKicker">ग्रन्थसङ्ग्रहः (३९ ग्रन्थाः)</div>
+        <h2 data-i18n="textsHeading" data-i18n-html="true">सम्पूर्णः अन्तर्जालरहितः ग्रन्थालयः (<span class="devanagari-serif">ग्रन्थसूची</span>)</h2>
+        <p data-i18n="textsSubhead">मूलग्रन्थाः, शाङ्करभाष्यम्, तथा रत्नप्रभा, न्यायनिर्णयः, भामतीव्याख्या, पञ्चपादिका, आनन्दगिरिटीका, वार्तिकम् इत्याद्याः प्रामाणिकटीकाः अन्तर्भूताः सन्ति।</p>
       </div>
 
       <div class="filter-pills" role="tablist" aria-label="Filter texts">
-        <button class="pill-btn active" data-filter="all">सर्वम् (39)</button>
-        <button class="pill-btn" data-filter="prasthana">प्रस्थानत्रयी (13)</button>
-        <button class="pill-btn" data-filter="prakarana">प्रकरणग्रन्थाः (11)</button>
-        <button class="pill-btn" data-filter="stotra">स्तोत्राणि (13)</button>
-        <button class="pill-btn" data-filter="shishya">शिष्यग्रन्थाः (2)</button>
+        <button class="pill-btn active" data-filter="all" data-i18n="filterAll">सर्वम् (३९)</button>
+        <button class="pill-btn" data-filter="prasthana" data-i18n="filterPrasthana">प्रस्थानत्रयी (१३)</button>
+        <button class="pill-btn" data-filter="prakarana" data-i18n="filterPrakarana">प्रकरणग्रन्थाः (११)</button>
+        <button class="pill-btn" data-filter="stotra" data-i18n="filterStotra">स्तोत्राणि (१३)</button>
+        <button class="pill-btn" data-filter="shishya" data-i18n="filterShishya">शिष्यग्रन्थाः (२)</button>
       </div>
 
       <div id="texts-grid" class="texts-grid"></div>
@@ -812,33 +870,33 @@
 
     <section id="features">
       <div class="section-header">
-        <div class="section-kicker">Capabilities</div>
-        <h2>Built for Real Vedanta Study</h2>
+        <div class="section-kicker" data-i18n="featKicker">वैशिष्ट्यानि</div>
+        <h2 data-i18n="featHeading">गहन-वेदान्ताध्ययनाय विनिर्मितम्</h2>
       </div>
       <div class="features-grid">
         <div class="feature-card">
-          <h3>100% Sanskrit Interface</h3>
-          <p>Authentic division names across all 39 texts: अध्यायः, पादः, प्रकरणम्, वल्ली, मुण्डकम्, प्रश्नः, खण्डः, परिच्छेदः, सूत्रम्, and स्तोत्रम्.</p>
+          <h3 data-i18n="feat1Title">१००% संस्कृत-पटलम्</h3>
+          <p data-i18n="feat1Body">सर्वेषु ३९ ग्रन्थेषु यथार्थ-विभागनामानि: अध्यायः, पादः, प्रकरणम्, वल्ली, मुण्डकम्, प्रश्नः, खण्डः, परिच्छेदः, सूत्रम्, स्तोत्रम् च।</p>
         </div>
         <div class="feature-card">
-          <h3>3-Pane &amp; पार्श्वे Mode</h3>
-          <p>Read Moola, Bhashya, and multiple selectable Teekas together in stacked or side-by-side layouts across desktop and tablet.</p>
+          <h3 data-i18n="feat2Title">त्रि-पटलम् तथा पार्श्वे दृष्टिः</h3>
+          <p data-i18n="feat2Body">मूलं, भाष्यम्, चयनयोग्याः टीकाश्च युगपत् क्रमशः वा पार्श्वे वा संगणके फलके च पठन्तु।</p>
         </div>
         <div class="feature-card">
-          <h3>Instant Offline Search</h3>
-          <p>Devanagari matra-aware full-text search (SQLite FTS5 on desktop, instant in-memory search on Android) with highlighted snippets.</p>
+          <h3 data-i18n="feat3Title">तत्क्षणम् अन्तर्जालरहित-अन्वेषणम्</h3>
+          <p data-i18n="feat3Body">देवनागरी-मात्रा-सचेतनं पूर्णपाठावेषणम् (संगणके SQLite FTS5, Android मध्ये द्रुत-स्मृति-अन्वेषणम्) प्रकाशितांशैः सह।</p>
         </div>
         <div class="feature-card">
-          <h3>Hierarchical Navigation</h3>
-          <p>Chapter pills, Pada pills, Adhikarana badges, and quick ↑ / ↓ jump arrows at every level.</p>
+          <h3 data-i18n="feat4Title">श्रेणीबद्ध-सञ्चरणम्</h3>
+          <p data-i18n="feat4Body">अध्याय-चक्रिकाः, पाद-चक्रिकाः, अधिकरण-चिह्नानि, सर्वत्र च ↑ / ↓ द्रुत-आरोहणावरोहण-बाणाः।</p>
         </div>
         <div class="feature-card">
-          <h3>Themes &amp; Typography (अआ)</h3>
-          <p>System-matched स्वतः, adjustable-warmth पत्रम् (Sepia), शुक्लम् (Light), and रात्रिः (Dark), plus font size and line spacing.</p>
+          <h3 data-i18n="feat5Title">वर्णाः तथा अक्षरविन्यासः (अआ)</h3>
+          <p data-i18n="feat5Body">यन्त्रानुगुणः स्वतः, उष्णता-नियन्त्रितं पत्रम् (Sepia), शुक्लम् (Light), रात्रिः (Dark) च; अक्षरप्रमाण-पङ्क्त्यन्तर-नियन्त्रणं च।</p>
         </div>
         <div class="feature-card">
-          <h3>Bookmarks &amp; Citations</h3>
-          <p>Save passages to चिह्नितानि, copy verses with formatted Sanskrit citations, and open multiple windows on macOS and Windows.</p>
+          <h3 data-i18n="feat6Title">चिह्नितानि तथा उद्धरण-प्रतिलिपिः</h3>
+          <p data-i18n="feat6Body">महत्त्वपूर्णांशानां चिह्नितानि मध्ये संरक्षणम्, सप्रमाण-संस्कृत-उद्धरणेन सह श्लोकप्रतिलिपिः, macOS/Windows मध्ये बहु-गवाक्षाश्च।</p>
         </div>
       </div>
     </section>
@@ -847,16 +905,16 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <p>
-          All Sanskrit texts and classical commentaries are sourced from
-          <a href="https://advaitasharada.sringeri.net/" target="_blank" rel="noopener">Advaita Sharada (Sri Sringeri Sharada Peetham)</a>.
+        <p data-i18n="footerSource" data-i18n-html="true">
+          सर्वे संस्कृतग्रन्थाः प्रामाणिकटीकाश्च
+          <a href="https://advaitasharada.sringeri.net/" target="_blank" rel="noopener">अद्वैतशारदा (श्रीशृङ्गेरीशारदापीठम्)</a> इत्यतः सङ्गृहीताः।
         </p>
-        <p>Advaita GranthaaH is a free, open-source, non-commercial study and reading tool.</p>
+        <p data-i18n="footerNotice">अद्वैतग्रन्थाः एकं निःशुल्कं, मुक्तस्रोतम्, अव्यावसायिकं च स्वाध्याय-पठन-साधनम् अस्ति।</p>
       </div>
       <div>
-        <p>
-          <a href="https://github.com/GranthaSangraha/Advaita-GranthaaH" target="_blank" rel="noopener">GitHub Repository</a> ·
-          <a href="https://github.com/GranthaSangraha/Advaita-GranthaaH/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <p data-i18n="footerLinks" data-i18n-html="true">
+          <a href="https://github.com/GranthaSangraha/Advaita-GranthaaH" target="_blank" rel="noopener">GitHub कोषः</a> ·
+          <a href="https://github.com/GranthaSangraha/Advaita-GranthaaH/blob/main/LICENSE" target="_blank" rel="noopener">MIT अनुज्ञापत्रम्</a>
         </p>
       </div>
     </div>
@@ -867,8 +925,209 @@
   </div>
 
   <script>
-    // Theme switcher (स्वतः defaults to Dark on dark OS, Sepia on light OS)
+    const I18N = {
+      sa: {
+        navDownloads: 'अवतरणम्',
+        navScreenshots: 'चित्रदर्पणम्',
+        navTexts: '३९ ग्रन्थाः',
+        navFeatures: 'वैशिष्ट्यानि',
+        heroOffline: '१००% अन्तर्जालरहितम् (Offline)',
+        heroSubtitle: 'Advaita GranthaaH — संस्कृत-अद्वैतवेदान्त-स्वाध्याय-साधनम्',
+        heroDesc: '३९ प्रामाणिक-अद्वैतवेदान्त-ग्रन्थान् (<code>प्रस्थानत्रयी</code>, <code>प्रकरणग्रन्थाः</code>, <code>स्तोत्राणि</code>, <code>शिष्यग्रन्थाः</code> च) सटीकभाष्यान् <strong>macOS</strong>, <strong>Windows</strong>, तथा <strong>Android</strong> यन्त्रेषु सम्पूर्णतया अन्तर्जालं विना पठन्तु अन्विषन्तु च।',
+        heroGithubBtn: 'GitHub मध्ये मूलसङ्केतः',
+        badgeGranthas: '३९ ग्रन्थाः + टीकाः',
+        badgeUi: 'शुद्धसंस्कृत-पटलम्',
+        badgeTelemetry: 'दत्तांशसङ्ग्रहशून्यम्',
+        badgeLicense: 'MIT अनुज्ञापत्रम्',
+        dlKicker: 'अवतरणम्',
+        dlHeading: 'macOS, Windows, Android इत्येतेभ्यः यन्त्रानुगुणाः अनुप्रयोगाः',
+        dlSubheadPrefix: 'सर्वेषु संस्करणेषु ३९ ग्रन्थानां सम्पूर्णसङ्ग्रहः अन्तर्निहितः अस्ति। नवीनतमं संस्करणम्:',
+        dlReleaseNotes: 'संस्करण-विवरणम्',
+        macMeta: 'SwiftUI + CoreText (Kohinoor Devanagari) · Apple Silicon तथा Intel',
+        macBtn: '.dmg अवतरणम्',
+        macBrewLabel: 'अथवा Homebrew द्वारा संस्थापयन्तु:',
+        macNoteSummary: 'Gatekeeper संस्थापन-सूचना',
+        macNoteBody: 'Apple-द्वारा प्रमाणितं नास्ति। <code>Advaita GranthaaH.app</code> इत्येतत् <strong>Applications</strong> मध्ये स्थापयित्वा Terminal मध्ये एकवारं चालयन्तु:',
+        copyBtn: 'प्रतिलिपिः',
+        copiedBtn: 'प्रतिलिपिः कृता',
+        winMeta: 'Native WPF (.NET 8) · मानक-स्थापनम् तथा वहनीय-संस्करणम् (Portable)',
+        winBtn: 'setup.exe अवतरणम्',
+        winNoteSummary: 'SmartScreen संस्थापन-सूचना',
+        winNoteBody: 'Authenticode-द्वारा हस्ताक्षरितं नास्ति। यदि Windows Defender SmartScreen <em>"Windows protected your PC"</em> दर्शयति, तर्हि <strong>More info → Run anyway</strong> नुदन्तु।',
+        andMeta: 'Kotlin + Jetpack Compose · अनुज्ञा-शून्यम् · दूरवाणी तथा फलकम्',
+        andBtn: '.apk अवतरणम्',
+        andNoteSummary: 'Sideloading तथा Play Protect सूचना',
+        andNoteBody: 'पृष्टे सति <strong>Install unknown apps</strong> अनुमन्यन्ताम्। यदि Play Protect पृच्छति, तर्हि <strong>More details → Install anyway</strong> नुदन्तु।',
+        shotKicker: 'चित्रदर्पणम्',
+        shotHeading: 'एकाग्र-संस्कृताध्ययनाय निर्मितम्',
+        shotSubhead: 'पूर्णप्रमाणेन द्रष्टुं किमपि चित्रं नुदन्तु। त्रिष्वपि यन्त्रेषु एकरूपं संस्कृत-पटलं वर्णपद्धतिश्च वर्तते।',
+        shot1: 'macOS — पार्श्वे पठनपटलम् <span>पत्रम् (Sepia)</span>',
+        shot2: 'macOS — ग्रन्थसूची <span>शुक्लम् (Light)</span>',
+        shot3: 'Windows — WPF पठनपटलम् <span>रात्रिः (Dark)</span>',
+        shot4: 'Android — दूरवाणी तथा फलकम् <span>पार्श्वे</span>',
+        textsKicker: 'ग्रन्थसङ्ग्रहः (३९ ग्रन्थाः)',
+        textsHeading: 'सम्पूर्णः अन्तर्जालरहितः ग्रन्थालयः (<span class="devanagari-serif">ग्रन्थसूची</span>)',
+        textsSubhead: 'मूलग्रन्थाः, शाङ्करभाष्यम्, तथा रत्नप्रभा, न्यायनिर्णयः, भामतीव्याख्या, पञ्चपादिका, आनन्दगिरिटीका, वार्तिकम् इत्याद्याः प्रामाणिकटीकाः अन्तर्भूताः सन्ति।',
+        filterAll: 'सर्वम् (३९)',
+        filterPrasthana: 'प्रस्थानत्रयी (१३)',
+        filterPrakarana: 'प्रकरणग्रन्थाः (११)',
+        filterStotra: 'स्तोत्राणि (१३)',
+        filterShishya: 'शिष्यग्रन्थाः (२)',
+        featKicker: 'वैशिष्ट्यानि',
+        featHeading: 'गहन-वेदान्ताध्ययनाय विनिर्मितम्',
+        feat1Title: '१००% संस्कृत-पटलम्',
+        feat1Body: 'सर्वेषु ३९ ग्रन्थेषु यथार्थ-विभागनामानि: अध्यायः, पादः, प्रकरणम्, वल्ली, मुण्डकम्, प्रश्नः, खण्डः, परिच्छेदः, सूत्रम्, स्तोत्रम् च।',
+        feat2Title: 'त्रि-पटलम् तथा पार्श्वे दृष्टिः',
+        feat2Body: 'मूलं, भाष्यम्, चयनयोग्याः टीकाश्च युगपत् क्रमशः वा पार्श्वे वा संगणके फलके च पठन्तु।',
+        feat3Title: 'तत्क्षणम् अन्तर्जालरहित-अन्वेषणम्',
+        feat3Body: 'देवनागरी-मात्रा-सचेतनं पूर्णपाठावेषणम् (संगणके SQLite FTS5, Android मध्ये द्रुत-स्मृति-अन्वेषणम्) प्रकाशितांशैः सह।',
+        feat4Title: 'श्रेणीबद्ध-सञ्चरणम्',
+        feat4Body: 'अध्याय-चक्रिकाः, पाद-चक्रिकाः, अधिकरण-चिह्नानि, सर्वत्र च ↑ / ↓ द्रुत-आरोहणावरोहण-बाणाः।',
+        feat5Title: 'वर्णाः तथा अक्षरविन्यासः (अआ)',
+        feat5Body: 'यन्त्रानुगुणः स्वतः, उष्णता-नियन्त्रितं पत्रम् (Sepia), शुक्लम् (Light), रात्रिः (Dark) च; अक्षरप्रमाण-पङ्क्त्यन्तर-नियन्त्रणं च।',
+        feat6Title: 'चिह्नितानि तथा उद्धरण-प्रतिलिपिः',
+        feat6Body: 'महत्त्वपूर्णांशानां चिह्नितानि मध्ये संरक्षणम्, सप्रमाण-संस्कृत-उद्धरणेन सह श्लोकप्रतिलिपिः, macOS/Windows मध्ये बहु-गवाक्षाश्च।',
+        footerSource: 'सर्वे संस्कृतग्रन्थाः प्रामाणिकटीकाश्च <a href="https://advaitasharada.sringeri.net/" target="_blank" rel="noopener">अद्वैतशारदा (श्रीशृङ्गेरीशारदापीठम्)</a> इत्यतः सङ्गृहीताः।',
+        footerNotice: 'अद्वैतग्रन्थाः एकं निःशुल्कं, मुक्तस्रोतम्, अव्यावसायिकं च स्वाध्याय-पठन-साधनम् अस्ति।',
+        footerLinks: '<a href="https://github.com/GranthaSangraha/Advaita-GranthaaH" target="_blank" rel="noopener">GitHub कोषः</a> · <a href="https://github.com/GranthaSangraha/Advaita-GranthaaH/blob/main/LICENSE" target="_blank" rel="noopener">MIT अनुज्ञापत्रम्</a>',
+        releasePrefix: 'संस्करणम्',
+        osLabels: {
+          macos: 'macOS कृते अवतरणम्',
+          windows: 'Windows कृते अवतरणम्',
+          android: 'Android कृते अवतरणम्'
+        }
+      },
+      en: {
+        navDownloads: 'Downloads',
+        navScreenshots: 'Screenshots',
+        navTexts: '39 Texts',
+        navFeatures: 'Features',
+        heroOffline: '100% Offline',
+        heroSubtitle: 'Advaita GranthaaH — Native Sanskrit Study Reader',
+        heroDesc: 'Read and search 39 classical Advaita Vedanta texts and commentaries (<code>प्रस्थानत्रयी</code>, <code>प्रकरणग्रन्थाः</code>, <code>स्तोत्राणि</code>, and <code>शिष्यग्रन्थाः</code>) completely offline on <strong>macOS</strong>, <strong>Windows</strong>, and <strong>Android</strong>.',
+        heroGithubBtn: 'View Source on GitHub',
+        badgeGranthas: '39 Granthas + Teekas',
+        badgeUi: 'Pure Sanskrit UI',
+        badgeTelemetry: 'Zero Telemetry',
+        badgeLicense: 'MIT License',
+        dlKicker: 'Downloads',
+        dlHeading: 'Native Apps for macOS, Windows & Android',
+        dlSubheadPrefix: 'All builds bundle the complete 39-text corpus offline. Latest release:',
+        dlReleaseNotes: 'Release notes',
+        macMeta: 'SwiftUI + CoreText (Kohinoor Devanagari) · Apple Silicon & Intel',
+        macBtn: 'Download .dmg',
+        macBrewLabel: 'Or install via Homebrew:',
+        macNoteSummary: 'Gatekeeper install note',
+        macNoteBody: 'Not Apple-notarized. After dragging <code>Advaita GranthaaH.app</code> to <strong>Applications</strong>, run once in Terminal:',
+        copyBtn: 'Copy',
+        copiedBtn: 'Copied',
+        winMeta: 'Native WPF (.NET 8) · Standard & Portable modes included',
+        winBtn: 'Download setup.exe',
+        winNoteSummary: 'SmartScreen install note',
+        winNoteBody: 'Not Authenticode-signed. If Windows Defender SmartScreen shows <em>"Windows protected your PC"</em>, click <strong>More info → Run anyway</strong>.',
+        andMeta: 'Kotlin + Jetpack Compose · Zero Android permissions · Phone & Tablet',
+        andBtn: 'Download .apk',
+        andNoteSummary: 'Sideloading & Play Protect note',
+        andNoteBody: 'Allow <strong>Install unknown apps</strong> when prompted. If Play Protect prompts, tap <strong>More details → Install anyway</strong>.',
+        shotKicker: 'Screenshots',
+        shotHeading: 'Designed for Focused Sanskrit Study',
+        shotSubhead: 'Click any screenshot to inspect full-size. All three platforms share a unified Sanskrit interface and theme system.',
+        shot1: 'macOS — Side-by-Side (पार्श्वे) Reader <span>Sepia (पत्रम्)</span>',
+        shot2: 'macOS — Library Index <span>Light (शुक्लम्)</span>',
+        shot3: 'Windows — Native WPF Reader <span>Dark (रात्रिः)</span>',
+        shot4: 'Android — Phone & Tablet Two-Pane <span>पार्श्वे</span>',
+        textsKicker: 'Corpus (39 Texts)',
+        textsHeading: 'Complete Offline Library (<span class="devanagari-serif">ग्रन्थसूची</span>)',
+        textsSubhead: 'Includes Moola, Shankara Bhashya, and selectable classical Teekas such as रत्नप्रभा, न्यायनिर्णयः, भामतीव्याख्या, पञ्चपादिका, आनन्दगिरिटीका, and वार्तिकम्.',
+        filterAll: 'सर्वम् (39)',
+        filterPrasthana: 'प्रस्थानत्रयी (13)',
+        filterPrakarana: 'प्रकरणग्रन्थाः (11)',
+        filterStotra: 'स्तोत्राणि (13)',
+        filterShishya: 'शिष्यग्रन्थाः (2)',
+        featKicker: 'Capabilities',
+        featHeading: 'Built for Real Vedanta Study',
+        feat1Title: '100% Sanskrit Interface',
+        feat1Body: 'Authentic division names across all 39 texts: अध्यायः, पादः, प्रकरणम्, वल्ली, मुण्डकम्, प्रश्नः, खण्डः, परिच्छेदः, सूत्रम्, and स्तोत्रम्.',
+        feat2Title: '3-Pane & पार्श्वे Mode',
+        feat2Body: 'Read Moola, Bhashya, and multiple selectable Teekas together in stacked or side-by-side layouts across desktop and tablet.',
+        feat3Title: 'Instant Offline Search',
+        feat3Body: 'Devanagari matra-aware full-text search (SQLite FTS5 on desktop, instant in-memory search on Android) with highlighted snippets.',
+        feat4Title: 'Hierarchical Navigation',
+        feat4Body: 'Chapter pills, Pada pills, Adhikarana badges, and quick ↑ / ↓ jump arrows at every level.',
+        feat5Title: 'Themes & Typography (अआ)',
+        feat5Body: 'System-matched स्वतः, adjustable-warmth पत्रम् (Sepia), शुक्लम् (Light), and रात्रिः (Dark), plus font size and line spacing.',
+        feat6Title: 'Bookmarks & Citations',
+        feat6Body: 'Save passages to चिह्नितानि, copy verses with formatted Sanskrit citations, and open multiple windows on macOS and Windows.',
+        footerSource: 'All Sanskrit texts and classical commentaries are sourced from <a href="https://advaitasharada.sringeri.net/" target="_blank" rel="noopener">Advaita Sharada (Sri Sringeri Sharada Peetham)</a>.',
+        footerNotice: 'Advaita GranthaaH is a free, open-source, non-commercial study and reading tool.',
+        footerLinks: '<a href="https://github.com/GranthaSangraha/Advaita-GranthaaH" target="_blank" rel="noopener">GitHub Repository</a> · <a href="https://github.com/GranthaSangraha/Advaita-GranthaaH/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>',
+        releasePrefix: 'Release',
+        osLabels: {
+          macos: 'Download for macOS',
+          windows: 'Download for Windows',
+          android: 'Download for Android'
+        }
+      }
+    };
+
     const root = document.documentElement;
+    let currentLang = localStorage.getItem('ag-site-lang') || 'sa';
+    let currentTag = 'v1.0.35';
+    let currentReleaseUrl = 'https://github.com/GranthaSangraha/Advaita-GranthaaH/releases/latest';
+
+    // OS detection
+    const ua = navigator.userAgent.toLowerCase();
+    let detected = 'macos';
+    if (ua.includes('android')) detected = 'android';
+    else if (ua.includes('win')) detected = 'windows';
+    else if (ua.includes('mac')) detected = 'macos';
+
+    const recCard = document.querySelector(`.card[data-platform="${detected}"]`);
+    if (recCard) recCard.classList.add('recommended');
+
+    const primaryBtn = document.getElementById('primary-download-btn');
+    const recLink = document.getElementById(`dl-${detected}`);
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = I18N[lang] || I18N.sa;
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      localStorage.setItem('ag-site-lang', lang);
+
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setLang === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (!(key in dict)) return;
+        if (el.dataset.i18nHtml === 'true') {
+          el.innerHTML = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
+      });
+
+      const dlSubhead = document.querySelector('[data-i18n="dlSubhead"]');
+      if (dlSubhead) {
+        dlSubhead.innerHTML = `${dict.dlSubheadPrefix} <strong id="release-version-label">${currentTag}</strong> (<a id="release-notes-link" href="${currentReleaseUrl}" target="_blank" rel="noopener">${dict.dlReleaseNotes}</a>).`;
+      }
+
+      const vBadge = document.getElementById('version-badge');
+      if (vBadge) vBadge.textContent = `${dict.releasePrefix} ${currentTag}`;
+
+      if (primaryBtn && recLink) {
+        primaryBtn.textContent = dict.osLabels[detected];
+        primaryBtn.href = recLink.href;
+      }
+    }
+
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.setLang));
+    });
+
+    // Theme switcher (स्वतः defaults to Dark on dark OS, Sepia on light OS)
     const darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     let themePref = localStorage.getItem('ag-site-theme') || 'system';
     function resolveEffectiveTheme(pref) {
@@ -893,34 +1152,15 @@
       btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
     });
 
-    // OS detection for highlighting recommended platform
-    const ua = navigator.userAgent.toLowerCase();
-    let detected = 'macos';
-    if (ua.includes('android')) detected = 'android';
-    else if (ua.includes('win')) detected = 'windows';
-    else if (ua.includes('mac')) detected = 'macos';
-
-    const recCard = document.querySelector(`.card[data-platform="${detected}"]`);
-    if (recCard) recCard.classList.add('recommended');
-
-    const osLabels = { macos: 'Download for macOS', windows: 'Download for Windows', android: 'Download for Android' };
-    const primaryBtn = document.getElementById('primary-download-btn');
-    const recLink = document.getElementById(`dl-${detected}`);
-    if (primaryBtn && recLink) {
-      primaryBtn.textContent = osLabels[detected];
-      primaryBtn.href = recLink.href;
-    }
+    applyLanguage(currentLang);
 
     // Fetch latest release from GitHub API (falls back to v1.0.35 if offline/rate-limited)
     fetch('https://api.github.com/repos/GranthaSangraha/Advaita-GranthaaH/releases/latest')
       .then(r => (r.ok ? r.json() : null))
       .then(data => {
         if (!data || !data.tag_name) return;
-        const tag = data.tag_name;
-        const ver = tag.replace(/^v/, '');
-        document.getElementById('version-badge').textContent = `Release ${tag}`;
-        document.getElementById('release-version-label').textContent = tag;
-        if (data.html_url) document.getElementById('release-notes-link').href = data.html_url;
+        currentTag = data.tag_name;
+        if (data.html_url) currentReleaseUrl = data.html_url;
         const assets = data.assets || [];
         const dmg = assets.find(a => a.name.endsWith('.dmg'));
         const exe = assets.find(a => a.name.endsWith('.exe'));
@@ -928,7 +1168,7 @@
         if (dmg) document.getElementById('dl-macos').href = dmg.browser_download_url;
         if (exe) document.getElementById('dl-windows').href = exe.browser_download_url;
         if (apk) document.getElementById('dl-android').href = apk.browser_download_url;
-        if (primaryBtn && recLink) primaryBtn.href = recLink.href;
+        applyLanguage(currentLang);
       })
       .catch(() => {});
 
@@ -936,9 +1176,11 @@
     document.querySelectorAll('.copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         navigator.clipboard?.writeText(btn.dataset.copy || '').then(() => {
-          const orig = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(() => { btn.textContent = orig; }, 1500);
+          const dict = I18N[currentLang] || I18N.sa;
+          btn.textContent = dict.copiedBtn;
+          setTimeout(() => {
+            btn.textContent = (I18N[currentLang] || I18N.sa).copyBtn;
+          }, 1500);
         });
       });
     });
